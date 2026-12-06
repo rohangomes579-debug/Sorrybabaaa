@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey Baba ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-top: #fff5f8;
+      --bg-mid: #ffe6ee;
+      --bg-bottom: #ffd6e4;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --pink-primary: #ff5d8f;
+      --pink-deep: #e03e70;
+      --pink-soft: #ffb3c6;
+      --pink-pastel: #ffe5ec;
+      --text-main: #593844;
+      --text-soft: #7d5664;
+      --shadow-soft: 0 18px 45px rgba(224, 62, 112, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bottom) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Floating background hearts & sparkles */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.7) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.65;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-112vh) scale(1.15) rotate(22deg);
+        opacity: 0;
+      }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 2px rgba(255, 143, 177, 0.7);
+      animation: twinkle ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.15; transform: scale(0.7); }
+      50% { opacity: 0.95; transform: scale(1.25); }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      border-radius: 32px;
+      padding: 34px 26px 38px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      animation: cardEnter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Cute Animated Teddy Bear Holding a Heart */
+    .teddy-wrapper {
+      width: 138px;
+      height: 138px;
+      margin: 0 auto 12px;
+      animation: teddySway 3.4s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes teddySway {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50% { transform: rotate(3deg) translateY(-4px); }
+    }
+
+    .teddy-heart {
+      transform-origin: 100px 128px;
+      animation: heartBeat 1.35s ease-in-out infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      18% { transform: scale(1.14); }
+      34% { transform: scale(0.98); }
+      50% { transform: scale(1.1); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.15rem, 7vw, 2.75rem);
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .letter-text {
+      font-size: 1.03rem;
+      line-height: 1.72;
+      color: var(--text-main);
+      font-weight: 500;
+      margin-bottom: 20px;
+      padding: 0 4px;
+    }
+
+    .plea-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.55;
+      color: var(--pink-deep);
+      font-weight: 600;
+      background: var(--pink-pastel);
+      padding: 14px 16px;
+      border-radius: 20px;
+      margin-bottom: 26px;
+      border: 1px dashed rgba(224, 62, 112, 0.28);
+    }
+
+    /* Forgive Me Button */
+    .forgive-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #ff7aa2 0%, #ff4d84 100%);
+      color: #ffffff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 30px;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(255, 77, 132, 0.38);
+      animation: gentlePulse 2s ease-in-out infinite;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .forgive-btn:hover {
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 12px 28px rgba(255, 77, 132, 0.5);
+    }
+
+    .forgive-btn:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 8px 22px rgba(255, 77, 132, 0.35), 0 0 0 0 rgba(255, 122, 162, 0.55);
+      }
+      50% {
+        transform: scale(1.05);
+        box-shadow: 0 12px 28px rgba(255, 77, 132, 0.48), 0 0 0 12px rgba(255, 122, 162, 0);
+      }
+    }
+
+    /* Celebration Popup Overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(89, 56, 68, 0.38);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+      z-index: 20;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 30px;
+      padding: 34px 26px 28px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      border: 3px solid #ffd6e4;
+      box-shadow: 0 24px 60px rgba(224, 62, 112, 0.28);
+      transform: scale(0.8) translateY(16px);
+      transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      z-index: 22;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-yay {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pink-deep);
+      margin-bottom: 14px;
+    }
+
+    .modal-msg {
+      font-size: 1.08rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .modal-love {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      margin-bottom: 22px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .mini-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .mini-btn.more-hearts {
+      background: var(--pink-pastel);
+      color: var(--pink-deep);
+    }
+
+    .mini-btn.more-hearts:hover {
+      background: #ffccd9;
+      transform: scale(1.04);
+    }
+
+    .mini-btn.close-btn {
+      background: #f6eef1;
+      color: var(--text-soft);
+    }
+
+    .mini-btn.close-btn:hover {
+      background: #eadce1;
+    }
+
+    /* Heart Explosion Particles */
+    .burst-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 30;
+      user-select: none;
+      will-change: transform, opacity;
+    }
+
+    @media (max-width: 400px) {
+      .card {
+        padding: 28px 20px 32px;
+        border-radius: 26px;
+      }
+      .letter-text {
+        font-size: 0.98rem;
+      }
+      .plea-text {
+        font-size: 1.06rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-layer" id="bgLayer"></div>
+
+  <main class="card">
+    <!-- Cute Animated Teddy Bear Holding a Heart -->
+    <div class="teddy-wrapper" aria-hidden="true">
+      <svg viewBox="0 0 200 190" width="100%" height="100%">
+        <!-- Ears -->
+        <circle cx="56" cy="48" r="22" fill="#c68b59" />
+        <circle cx="56" cy="48" r="12" fill="#eab68d" />
+        <circle cx="144" cy="48" r="22" fill="#c68b59" />
+        <circle cx="144" cy="48" r="12" fill="#eab68d" />
+
+        <!-- Body -->
+        <ellipse cx="100" cy="136" rx="46" ry="42" fill="#c68b59" />
+        <ellipse cx="100" cy="138" rx="30" ry="28" fill="#eab68d" />
+
+        <!-- Feet -->
+        <ellipse cx="66" cy="168" rx="18" ry="13" fill="#b57947" />
+        <ellipse cx="66" cy="168" rx="10" ry="7" fill="#f2c6a0" />
+        <ellipse cx="134" cy="168" rx="18" ry="13" fill="#b57947" />
+        <ellipse cx="134" cy="168" rx="10" ry="7" fill="#f2c6a0" />
+
+        <!-- Head -->
+        <ellipse cx="100" cy="78" rx="50" ry="44" fill="#d49a6a" />
+
+        <!-- Muzzle -->
+        <ellipse cx="100" cy="90" rx="22" ry="17" fill="#fae1c8" />
+        <!-- Nose -->
+        <ellipse cx="100" cy="84" rx="7" ry="5" fill="#593844" />
+        <!-- Cute Sad/Hopeful Smile -->
+        <path d="M 92 95 Q 100 101 108 95" fill="none" stroke="#593844" stroke-width="2.6" stroke-linecap="round" />
+
+        <!-- Eyes with shine -->
+        <circle cx="80" cy="72" r="5.5" fill="#3d252e" />
+        <circle cx="78.2" cy="70" r="2" fill="#ffffff" />
+        <circle cx="120" cy="72" r="5.5" fill="#3d252e" />
+        <circle cx="118.2" cy="70" r="2" fill="#ffffff" />
+
+        <!-- Eyebrows (soft pleading look) -->
+        <path d="M 72 62 Q 80 59 86 63" fill="none" stroke="#6e4730" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M 114 63 Q 120 59 128 62" fill="none" stroke="#6e4730" stroke-width="2.4" stroke-linecap="round" />
+
+        <!-- Rosy Cheeks -->
+        <ellipse cx="68" cy="84" rx="8" ry="5" fill="#ff8fab" opacity="0.55" />
+        <ellipse cx="132" cy="84" rx="8" ry="5" fill="#ff8fab" opacity="0.55" />
+
+        <!-- Glowing Beating Heart Held by Teddy -->
+        <g class="teddy-heart">
+          <path d="M100 156 C100 156 66 133 66 113 C66 101 76 93 87 93 C94 93 98 97 100 102 C102 97 106 93 113 93 C124 93 134 101 134 113 C134 133 100 156 100 156 Z" fill="#ff4d84" />
+          <path d="M77 107 C77 102 82 99 86 100" fill="none" stroke="#ffc2d4" stroke-width="3" stroke-linecap="round" />
+        </g>
+
+        <!-- Paws hugging the heart -->
+        <ellipse cx="68" cy="126" rx="14" ry="11" transform="rotate(-18 68 126)" fill="#c68b59" />
+        <ellipse cx="132" cy="126" rx="14" ry="11" transform="rotate(18 132 126)" fill="#c68b59" />
+      </svg>
+    </div>
+
+    <h1>Hey Baba ❤️</h1>
+
+    <p class="letter-text">
+      I know I've made mistakes and I've hurt you, and I'm genuinely sorry for everything. I wish I had understood your feelings earlier instead of being immature and jerk, please give me one more chance please baba
+    </p>
+
+    <div class="plea-text">
+      Can you find it in your heart to forgive me and please give me one more chance Baba? 🥺❤️
+    </div>
+
+    <button class="forgive-btn" id="forgiveBtn" type="button">
+      Forgive Me? ❤️
+    </button>
+  </main>
+
+  <!-- Sweet Celebration Popup -->
+  <div class="modal-overlay" id="popupOverlay" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="modal-card">
+      <div class="modal-yay" id="popupTitle">YAYYY!! ❤️🥹</div>
+      <p class="modal-msg">
+        Thank you, Baba! I promise I'll never repeat this mistake
+      </p>
+      <div class="modal-love">I love you, Baba ❤️</div>
+      <div class="modal-actions">
+        <button class="mini-btn more-hearts" id="moreHeartsBtn" type="button">More Hearts 💖</button>
+        <button class="mini-btn close-btn" id="closePopupBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const bgLayer = document.getElementById('bgLayer');
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const popupOverlay = document.getElementById('popupOverlay');
+    const moreHeartsBtn = document.getElementById('moreHeartsBtn');
+    const closePopupBtn = document.getElementById('closePopupBtn');
+
+    const heartEmojis = ['❤️', '💖', '💗', '💕', '🩷', '💓', '🥹'];
+
+    // Create floating background hearts & sparkles
+    function createBackgroundElements() {
+      const heartCount = 22;
+      for (let i = 0; i < heartCount; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = heartEmojis[i % 6];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = (14 + Math.random() * 18) + 'px';
+        heart.style.animationDuration = (7 + Math.random() * 8) + 's';
+        heart.style.animationDelay = (-Math.random() * 12) + 's';
+        bgLayer.appendChild(heart);
+      }
+
+      const sparkleCount = 18;
+      for (let i = 0; i < sparkleCount; i++) {
+        const sparkle = document.createElement('span');
+        sparkle.className = 'sparkle';
+        sparkle.style.left = Math.random() * 100 + 'vw';
+        sparkle.style.top = Math.random() * 100 + 'vh';
+        sparkle.style.animationDuration = (2 + Math.random() * 3) + 's';
+        sparkle.style.animationDelay = (-Math.random() * 3) + 's';
+        bgLayer.appendChild(sparkle);
+      }
+    }
+
+    // Animated heart explosion from center or button
+    function triggerHeartExplosion(originX, originY) {
+      const total = 65;
+      for (let i = 0; i < total; i++) {
+        const particle = document.createElement('span');
+        particle.className = 'burst-heart';
+        particle.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        particle.style.left = originX + 'px';
+        particle.style.top = originY + 'px';
+        particle.style.fontSize = (18 + Math.random() * 24) + 'px';
+        document.body.appendChild(particle);
+
+        const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
+        const velocity = 90 + Math.random() * 260;
+        const destX = Math.cos(angle) * velocity;
+        const destY = Math.sin(angle) * velocity - 40;
+        const rotation = (Math.random() - 0.5) * 360;
+        const duration = 900 + Math.random() * 750;
+
+        const anim = particle.animate(
+          [
+            { transform: 'translate(-50%, -50%) scale(0.3) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${destX}px), calc(-50% + ${destY}px)) scale(1.25) rotate(${rotation}deg)`, opacity: 0 }
+          ],
+          {
+            duration,
+            easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            fill: 'forwards'
+          }
+        );
+
+        anim.onfinish = () => particle.remove();
+      }
+    }
+
+    forgiveBtn.addEventListener('click', (e) => {
+      const rect = forgiveBtn.getBoundingClientRect();
+      const x = rect.left + rect.width / 2;
+      const y = rect.top + rect.height / 2;
+      triggerHeartExplosion(x, y);
+      setTimeout(() => {
+        triggerHeartExplosion(window.innerWidth / 2, window.innerHeight / 2);
+      }, 220);
+      popupOverlay.classList.add('active');
+    });
+
+    moreHeartsBtn.addEventListener('click', () => {
+      triggerHeartExplosion(window.innerWidth / 2, window.innerHeight / 2);
+    });
+
+    closePopupBtn.addEventListener('click', () => {
+      popupOverlay.classList.remove('active');
+    });
+
+    popupOverlay.addEventListener('click', (e) => {
+      if (e.target === popupOverlay) {
+        popupOverlay.classList.remove('active');
+      }
+    });
+
+    createBackgroundElements();
+  </script>
+</body>
+</html>
